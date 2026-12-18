@@ -65,9 +65,11 @@ async def get_status_checks():
 
 from routers.resources import router as resources_router  # noqa: E402
 from routers.discover import router as discover_router  # noqa: E402
+from routers.reviews import router as reviews_router  # noqa: E402
 
 api_router.include_router(resources_router)
 api_router.include_router(discover_router)
+api_router.include_router(reviews_router)
 
 # Include the router in the main app
 app.include_router(api_router)

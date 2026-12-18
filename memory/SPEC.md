@@ -22,6 +22,14 @@ POST /discover/import (DiscoveryCandidate) → Resource (201; 409 duplicate)
 ## AI
 lib/ai_rater.py — Emergent Universal Key, anthropic claude-sonnet-5-5, JSON-in-fence output parsed + clamped. One in-flight request at a time.
 
+## Learner reviews (Mongo `reviews`)
+Review { id, resource_id, client_id (anonymous per-browser uuid in localStorage 'omnieval-client-id', never returned), name, stars 1-5, comment, created_at, updated_at }
+Unique (resource_id, client_id): one review per browser per resource; posting again updates it.
+Resource carries learner_avg (1-5 or null) + learner_count, recomputed on each review write.
+GET /resources/{id}/reviews?client_id= → Review[] with is_mine (own first) · POST /resources/{id}/reviews {client_id,name,stars,comment} (upsert; 404/422)
+Deleting a resource deletes its reviews. No seeded reviews (all shown are real).
+UI: detail page "Learner reviews" section (AI vs learner comparison, gap text, star distribution, form, list); learner ★ on resource cards and a Learners column on the leaderboard.
+
 ## Seed
 `cd /app/backend && python seed.py` — idempotent; inserts 19 starter resources (all 8 subjects) and AI-rates any unrated. `--no-ai` to skip rating.
 

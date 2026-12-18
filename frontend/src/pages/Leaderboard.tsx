@@ -64,16 +64,17 @@ export default function Leaderboard() {
                       {c.label.split(" ").pop()}
                     </TableHead>
                   ))}
-                  <TableHead className="text-right font-mono text-[10px] uppercase tracking-widest">Score</TableHead>
+                  <TableHead className="hidden text-center font-mono text-[10px] uppercase tracking-widest sm:table-cell">Learners</TableHead>
+                  <TableHead className="text-right font-mono text-[10px] uppercase tracking-widest">AI score</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {board.isPending ? (
                   Array.from({ length: 6 }, (_, i) => (
-                    <TableRow key={i}><TableCell colSpan={8}><div className="h-8 animate-pulse rounded bg-white/5" /></TableCell></TableRow>
+                    <TableRow key={i}><TableCell colSpan={9}><div className="h-8 animate-pulse rounded bg-white/5" /></TableCell></TableRow>
                   ))
                 ) : ranked.length === 0 ? (
-                  <TableRow><TableCell colSpan={8}>
+                  <TableRow><TableCell colSpan={9}>
                     <EmptyState testId="leaderboard-empty" title="No rated resources here yet" body="Add a resource or run AI discovery for this subject to start the ranking." />
                   </TableCell></TableRow>
                 ) : (
@@ -104,6 +105,15 @@ export default function Leaderboard() {
                           {c.score.toFixed(0)}
                         </TableCell>
                       ))}
+                      <TableCell className="hidden text-center font-mono text-sm sm:table-cell" data-testid={`leaderboard-learner-${i + 1}`}>
+                        {r.learner_avg !== null ? (
+                          <span className="text-gold" title={`${r.learner_count} review${r.learner_count > 1 ? "s" : ""}`}>
+                            ★ {r.learner_avg.toFixed(1)} <span className="text-[10px] text-slate-500">({r.learner_count})</span>
+                          </span>
+                        ) : (
+                          <span className="text-slate-600">—</span>
+                        )}
+                      </TableCell>
                       <TableCell className="text-right">
                         {r.rating && <ScoreNumber score={r.rating.overall} className="text-xl" testId={`leaderboard-score-${i + 1}`} />}
                       </TableCell>

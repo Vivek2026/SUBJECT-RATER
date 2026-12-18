@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { toast } from "sonner";
-import { ExternalLink, Loader2, Sparkles } from "lucide-react";
+import { ExternalLink, Loader2, Sparkles, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MiniCriteria, ScoreNumber, VerdictBadge } from "@/components/Scores";
 import { errorMessage, TYPE_LABELS } from "@/lib/format";
@@ -57,12 +57,19 @@ export default function ResourceCard({ resource: r, subjectName, rank, index = 0
           {r.rating ? (
             <>
               <ScoreNumber score={r.rating.overall} className="text-3xl" testId={`resource-card-score-${r.id}`} />
-              <div className="font-mono text-[10px] text-muted-foreground">/ 10</div>
+              <div className="font-mono text-[10px] text-muted-foreground">AI / 10</div>
             </>
           ) : (
             <span className="font-mono text-xs text-muted-foreground" data-testid={`resource-card-unrated-${r.id}`}>
               not rated
             </span>
+          )}
+          {r.learner_avg !== null && (
+            <div className="mt-1 inline-flex items-center gap-1 font-mono text-[11px] text-gold" data-testid={`resource-card-learner-${r.id}`}
+              title={`${r.learner_count} learner review${r.learner_count > 1 ? "s" : ""}`}>
+              <Star className="size-3 fill-gold" aria-hidden="true" /> {r.learner_avg.toFixed(1)}
+              <span className="text-slate-500">({r.learner_count})</span>
+            </div>
           )}
         </div>
       </div>

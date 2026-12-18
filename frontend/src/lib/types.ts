@@ -45,7 +45,27 @@ export interface Resource extends ResourceCreate {
   id: string;
   source: ResourceSource;
   rating: Rating | null;
+  learner_avg: number | null;
+  learner_count: number;
   created_at: string;
+}
+
+export interface ReviewCreate {
+  client_id: string;
+  name: string;
+  stars: number;
+  comment: string;
+}
+
+export interface Review {
+  id: string;
+  resource_id: string;
+  name: string;
+  stars: number;
+  comment: string;
+  created_at: string;
+  updated_at: string;
+  is_mine: boolean;
 }
 
 export interface DiscoverRequest {

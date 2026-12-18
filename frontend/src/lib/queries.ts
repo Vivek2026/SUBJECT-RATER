@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiDelete, apiGet, apiPost } from "@/lib/api";
 import type {
-  DiscoveryCandidate, Leaderboard, Resource, ResourceCreate, Stats, SubjectSummary,
+  DiscoveryCandidate, Leaderboard, Resource, ResourceCreate, Review, ReviewCreate, Stats, SubjectSummary,
 } from "@/lib/types";
 
 export interface ResourceFilters {
@@ -78,6 +78,32 @@ export function useImportCandidate() {
   const invalidate = useInvalidateAll();
   return useMutation({
     mutationFn: (c: DiscoveryCandidate) => apiPost<Resource>("/discover/import", c),
+    onSuccess: invalidate,
+  });
+}
+
+// Anonymous per-browser id so each visitor keeps one editable review per resource (no sign-in).
+export function getClientId(): string {
+  const KEY = "omnieval-client-id";
+  let id = localStorage.getItem(KEY);
+  if (!id) {
+    id = crypto.randomUUID();
+    localStorage.setItem(KEY, id);
+  }
+  return id;
+}
+
+export const useReviews = (resourceId: string) =>
+  useQuery({
+    queryKey: ["reviews", resourceId],
+    queryFn: () => apiGet<Review[]>(`/resources/${resourceId}/reviews${qs({ client_id: getClientId() })}`),
+  });
+
+export function useSubmitReview(resourceId: string) {
+  const invalidate = useInvalidateAll();
+  return useMutation({
+    mutationFn: (body: Omit<ReviewCreate, "client_id">) =>
+      apiPost<Review>(`/resources/${resourceId}/reviews`, { ...body, client_id: getClientId() }),
     onSuccess: invalidate,
   });
 }

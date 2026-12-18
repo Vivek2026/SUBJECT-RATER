@@ -72,6 +72,8 @@ class Resource(ResourceCreate):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     source: ResourceSource = "user"
     rating: Optional[Rating] = None
+    learner_avg: Optional[float] = None  # 1-5 stars, recomputed on every review write
+    learner_count: int = 0
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
     @field_validator("created_at")

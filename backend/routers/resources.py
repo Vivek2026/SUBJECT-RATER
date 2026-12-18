@@ -125,6 +125,7 @@ async def delete_resource(resource_id: str):
     result = await db.resources.delete_one({"id": resource_id})
     if result.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Resource not found")
+    await db.reviews.delete_many({"resource_id": resource_id})  # its reviews go with it
     return Response(status_code=204)
 
 

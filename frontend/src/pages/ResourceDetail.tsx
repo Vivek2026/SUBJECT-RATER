@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
 import { ArrowLeft, Check, ExternalLink, Loader2, Plus, RefreshCw, Sparkles, Trash2, X } from "lucide-react";
 import AddResourceDialog from "@/components/AddResourceDialog";
+import LearnerReviews from "@/components/LearnerReviews";
 import RatingRadar from "@/components/RatingRadar";
 import { EmptyState } from "@/components/Page";
 import { CriteriaBreakdown, ScoreNumber, VerdictBadge } from "@/components/Scores";
@@ -167,6 +168,7 @@ export default function ResourceDetail() {
               </section>
             </div>
           )}
+          <LearnerReviews resource={r} />
         </>
       )}
 
