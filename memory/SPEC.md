@@ -30,9 +30,13 @@ GET /resources/{id}/reviews?client_id= → Review[] with is_mine (own first) · 
 Deleting a resource deletes its reviews. No seeded reviews (all shown are real).
 UI: detail page "Learner reviews" section (AI vs learner comparison, gap text, star distribution, form, list); learner ★ on resource cards and a Learners column on the leaderboard.
 
+## Side-by-side compare
+POST /compare {resource_ids: 2-3 unique, goal (optional), level Beginner|Intermediate|Advanced} → CompareResult {winner_id, headline, reasoning, picks[{resource_id,best_for,strengths,watch_out}], study_plan, goal, level, model}. 422 <2 / >3 / duplicates; 404 unknown id. Not persisted. ~15s AI call (rubric scores + learner avg + up to 5 learner comments per resource in the prompt; resources labelled R1..R3 internally, labels scrubbed from text).
+UI: "Compare" toggle on resource cards + detail page → compare tray (localStorage 'omnieval-compare', max 3, fixed bottom-center, hidden on /compare). /compare page (also accepts ?ids=a,b,c): slots with picker, side-by-side table (best per row highlighted gold), goal + level form, AI verdict (winner crown badge, reasoning, per-resource picks, study plan). Verdict cleared when selection changes.
+
 ## Seed
 `cd /app/backend && python seed.py` — idempotent; inserts 19 starter resources (all 8 subjects) and AI-rates any unrated. `--no-ai` to skip rating.
 
 ## Frontend routes
-/ (hero + featured eval + top rated + rubric) · /leaderboard?subject= · /subjects · /resources?subject&organisation&q&sort · /resources/:id (radar, reasons, pros/cons, alternatives → Add & rate, re-rate, delete) · /discover?subject=
+/ (hero + featured eval + top rated + rubric) · /leaderboard?subject= · /subjects · /resources?subject&organisation&q&sort · /resources/:id (radar, reasons, pros/cons, alternatives → Add & rate, re-rate, delete) · /discover?subject= · /compare
 Header "Add resource" dialog creates then AI-rates and navigates to detail.

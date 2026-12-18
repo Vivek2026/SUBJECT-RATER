@@ -166,6 +166,50 @@ Return JSON exactly in this shape:
     return build_rating(data)
 
 
+async def compare_resources(resources: list[dict], subject_names: dict[str, str], comments: dict[str, list[str]],
+                            goal: str, level: str) -> dict:
+    """Ask the model to pick one of 2-3 resources for this learner. Resources are labelled R1..R3 in the prompt."""
+    blocks = []
+    for i, r in enumerate(resources, 1):
+        rating = r.get("rating")
+        scores = (", ".join(f"{c['label']} {c['score']:.0f}/10" for c in rating["criteria"])
+                  + f"; overall {rating['overall']:.1f}/10; verdict {rating['verdict']}; level {rating['level']}"
+                  ) if rating else "not rated yet"
+        learner = (f"{r['learner_avg']:.1f}/5 from {r.get('learner_count', 0)} learners"
+                   if r.get("learner_avg") is not None else "no learner reviews")
+        quotes = "\n    ".join(comments.get(r["id"], [])) or "none"
+        blocks.append(f"""R{i}: {r['title']} — {r['organisation']} ({r.get('type', 'course')})
+  Subject: {subject_names.get(r['subject'], r['subject'])}
+  URL: {r['url']}
+  AI rubric: {scores}
+  AI summary: {(rating or {}).get('summary', '')}
+  Learners: {learner}
+  Learner comments:
+    {quotes}""")
+    prompt = f"""A {level} learner must choose ONE of these resources to study.
+Learner goal: {goal or 'build a solid understanding of the subject'}
+
+{chr(10).join(blocks)}
+
+Compare them directly against each other for THIS learner's level and goal (not in general). Weigh the rubric scores,
+learner opinions and your own knowledge of the resources. If they cover different subjects, say so and judge fit for the goal.
+The R1/R2/R3 labels are ONLY for the "winner" value and the "picks" keys. In every text field refer to resources by a short
+name (e.g. "Andrew Ng's specialization", "MIT 18.06"), never as R1, R2 or R3.
+Return JSON exactly in this shape:
+{{"winner": "<R1 | R2 | R3>", "headline": "<one sentence verdict naming the winner>",
+"reasoning": "<3-5 sentences explaining why it beats the others for this learner, with concrete differences>",
+"picks": {{"R1": {{"best_for": "<who should pick this one>", "strengths": "<1 sentence>", "watch_out": "<1 sentence>"}}, ...one entry per resource}},
+"study_plan": "<2-3 sentences on how to combine them, e.g. start with X then use Y for practice>"}}"""
+    try:
+        text = await _collect(_new_chat(), prompt)
+    except Exception as exc:
+        raise _map_error(exc) from exc
+    data = _extract_json(text)
+    if not isinstance(data, dict):
+        raise RaterError("The AI returned an unexpected comparison format. Please try again.")
+    return data
+
+
 async def discover(subject_name: str, focus: str, level: str, exclude_urls: list[str]) -> AsyncIterator[dict]:
     """Yields {'status': ...} progress events, then a final {'items': [...]} with raw candidate dicts."""
     exclude = "\n".join(f"- {u}" for u in exclude_urls[:60]) or "- (none)"

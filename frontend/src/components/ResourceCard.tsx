@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import { toast } from "sonner";
 import { ExternalLink, Loader2, Sparkles, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import CompareToggle from "@/components/CompareToggle";
 import { MiniCriteria, ScoreNumber, VerdictBadge } from "@/components/Scores";
 import { errorMessage, TYPE_LABELS } from "@/lib/format";
 import { useRateResource } from "@/lib/queries";
@@ -93,15 +94,18 @@ export default function ResourceCard({ resource: r, subjectName, rank, index = 0
         </div>
       )}
 
-      <a
-        href={r.url}
-        target="_blank"
-        rel="noreferrer"
-        data-testid={`resource-card-link-${r.id}`}
-        className="inline-flex w-fit items-center gap-1.5 font-mono text-[11px] text-sky-400 transition-colors duration-150 hover:text-sky-300"
-      >
-        <ExternalLink className="size-3" aria-hidden="true" /> {new URL(r.url).hostname}
-      </a>
+      <div className="mt-auto flex items-center justify-between gap-3">
+        <a
+          href={r.url}
+          target="_blank"
+          rel="noreferrer"
+          data-testid={`resource-card-link-${r.id}`}
+          className="inline-flex min-w-0 items-center gap-1.5 truncate font-mono text-[11px] text-sky-400 transition-colors duration-150 hover:text-sky-300"
+        >
+          <ExternalLink className="size-3 shrink-0" aria-hidden="true" /> <span className="truncate">{new URL(r.url).hostname}</span>
+        </a>
+        <CompareToggle id={r.id} testId={`resource-card-compare-toggle-${r.id}`} />
+      </div>
     </motion.article>
   );
 }

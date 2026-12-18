@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
 import { ArrowLeft, Check, ExternalLink, Loader2, Plus, RefreshCw, Sparkles, Trash2, X } from "lucide-react";
 import AddResourceDialog from "@/components/AddResourceDialog";
+import CompareToggle from "@/components/CompareToggle";
 import LearnerReviews from "@/components/LearnerReviews";
 import RatingRadar from "@/components/RatingRadar";
 import { EmptyState } from "@/components/Page";
@@ -71,6 +72,7 @@ export default function ResourceDetail() {
                 className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border px-3 text-sm text-sky-400 transition-colors duration-150 hover:bg-white/5">
                 <ExternalLink className="size-3.5" /> Open resource
               </a>
+              <CompareToggle id={r.id} testId="detail-compare-toggle" className="h-8 px-3 text-xs" />
               <Button variant="outline" size="default" onClick={onRate} disabled={rate.isPending} data-testid="btn-trigger-ai-evaluation">
                 {rate.isPending ? <Loader2 className="animate-spin" /> : r.rating ? <RefreshCw /> : <Sparkles />}
                 {rate.isPending ? "AI is evaluating…" : r.rating ? "Re-rate with AI" : "Rate with AI"}

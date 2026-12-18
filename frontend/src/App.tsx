@@ -6,6 +6,7 @@ import Resources from "@/pages/Resources";
 import ResourceDetail from "@/pages/ResourceDetail";
 import Leaderboard from "@/pages/Leaderboard";
 import Discover from "@/pages/Discover";
+import Compare from "@/pages/Compare";
 
 // One <Route> per page in src/pages; BrowserRouter already wraps this in main.tsx.
 export default function App() {
@@ -18,6 +19,7 @@ export default function App() {
         <Route path="/resources/:id" element={<ResourceDetail />} />
         <Route path="/leaderboard" element={<Leaderboard />} />
         <Route path="/discover" element={<Discover />} />
+        <Route path="/compare" element={<Compare />} />
         <Route path="*" element={<Home />} />
       </Route>
     </Routes>

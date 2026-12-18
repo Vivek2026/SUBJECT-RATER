@@ -125,3 +125,28 @@ export interface Stats {
   subjects: number;
   avg_score: number | null;
 }
+
+// Mirrors backend/models/compare.py
+export interface CompareRequest {
+  resource_ids: string[];
+  goal: string;
+  level: LearnerLevel;
+}
+
+export interface ComparePick {
+  resource_id: string;
+  best_for: string;
+  strengths: string;
+  watch_out: string;
+}
+
+export interface CompareResult {
+  winner_id: string;
+  headline: string;
+  reasoning: string;
+  picks: ComparePick[];
+  study_plan: string;
+  goal: string;
+  level: string;
+  model: string;
+}

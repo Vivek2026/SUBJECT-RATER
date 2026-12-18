@@ -1,7 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiDelete, apiGet, apiPost } from "@/lib/api";
 import type {
-  DiscoveryCandidate, Leaderboard, Resource, ResourceCreate, Review, ReviewCreate, Stats, SubjectSummary,
+  CompareRequest, CompareResult, DiscoveryCandidate, Leaderboard, Resource, ResourceCreate, Review, ReviewCreate,
+  Stats, SubjectSummary,
 } from "@/lib/types";
 
 export interface ResourceFilters {
@@ -107,3 +108,6 @@ export function useSubmitReview(resourceId: string) {
     onSuccess: invalidate,
   });
 }
+
+export const useCompare = () =>
+  useMutation({ mutationFn: (body: CompareRequest) => apiPost<CompareResult>("/compare", body) });

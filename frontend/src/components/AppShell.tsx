@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { Menu, Plus, Radar, Sparkles } from "lucide-react";
 import AddResourceDialog from "@/components/AddResourceDialog";
+import CompareTray from "@/components/CompareTray";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Toaster } from "@/components/ui/sonner";
@@ -12,6 +13,7 @@ const NAV = [
   { to: "/leaderboard", label: "Leaderboard", id: "leaderboard" },
   { to: "/subjects", label: "Subjects", id: "subjects" },
   { to: "/resources", label: "Resources", id: "resources" },
+  { to: "/compare", label: "Compare", id: "compare" },
   { to: "/discover", label: "AI Discovery", id: "discover" },
 ];
 
@@ -107,6 +109,7 @@ export default function AppShell() {
       </footer>
 
       <AddResourceDialog open={addOpen} onOpenChange={setAddOpen} />
+      <CompareTray />
       <Toaster richColors />
     </div>
   );
