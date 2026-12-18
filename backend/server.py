@@ -63,6 +63,12 @@ async def get_status_checks():
     status_checks = await db.status_checks.find().to_list(1000)
     return [StatusCheck(**status_check) for status_check in status_checks]
 
+from routers.resources import router as resources_router  # noqa: E402
+from routers.discover import router as discover_router  # noqa: E402
+
+api_router.include_router(resources_router)
+api_router.include_router(discover_router)
+
 # Include the router in the main app
 app.include_router(api_router)
 

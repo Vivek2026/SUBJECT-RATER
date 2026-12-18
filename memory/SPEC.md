@@ -1,0 +1,30 @@
+# OmniEval.eng — AI ratings for engineering study resources
+
+Portfolio project (AI engineer): rates study resources from different organisations (NPTEL, MIT OCW, Stanford, Coursera, Khan Academy…) per engineering subject with an AI rubric, explains every score, finds new resources on the web, and ranks them per subject.
+
+## Auth
+None — open demo. No accounts.
+
+## Data model (Mongo `resources`)
+Resource { id, title, url (unique), organisation, subject (slug), type (course|video|book|notes|playlist|interactive), description, source (seed|user|ai_discovery), rating: Rating|null, created_at }
+Rating { overall (weighted 0-10, computed server-side), verdict (Gold Standard|Highly Recommended|Best for Hands-on|Theory Heavy|Needs Supplement), level, summary, criteria[5] {key,label,weight,score 1-10,reason}, pros[], cons[], alternatives[] {title,organisation,url,why}, model, rated_at }
+Rubric weights: depth 25, clarity 25, practicality 20, up_to_date 15, accessibility 15.
+Subjects are a fixed list in backend/lib/subjects.py (8 slugs: dsa, machine-learning, operating-systems, computer-networks, signals-systems, electric-circuits, thermodynamics, linear-algebra).
+
+## API (/api)
+GET /subjects (with counts, avg, top) · GET /stats · GET /organisations
+GET /resources?subject&organisation&q&sort=score|recent · GET /resources/{id} (404)
+POST /resources (201; 409 duplicate url; 422 bad url/subject) · POST /resources/{id}/rate (AI, ~10s) · DELETE /resources/{id} (204)
+GET /leaderboard?subject= → {subject, ranked[], organisations[]}
+POST /discover {subject, focus, level} → SSE: {status} … {candidates:[DiscoveryCandidate]} {done} | {error}; uses Claude web_search, 30-90s
+POST /discover/import (DiscoveryCandidate) → Resource (201; 409 duplicate)
+
+## AI
+lib/ai_rater.py — Emergent Universal Key, anthropic claude-sonnet-5-5, JSON-in-fence output parsed + clamped. One in-flight request at a time.
+
+## Seed
+`cd /app/backend && python seed.py` — idempotent; inserts 19 starter resources (all 8 subjects) and AI-rates any unrated. `--no-ai` to skip rating.
+
+## Frontend routes
+/ (hero + featured eval + top rated + rubric) · /leaderboard?subject= · /subjects · /resources?subject&organisation&q&sort · /resources/:id (radar, reasons, pros/cons, alternatives → Add & rate, re-rate, delete) · /discover?subject=
+Header "Add resource" dialog creates then AI-rates and navigates to detail.

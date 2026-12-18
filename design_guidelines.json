@@ -1,0 +1,259 @@
+{
+  "theme": "dark",
+  "project_title": "OmniEval Eng — AI Engineering Resource Benchmark & Intelligence Platform",
+  "archetype": "Swiss & High-Contrast with Tactical AI Precision (Obsidian, Pure Signal Cyan, Amber Gold accents)",
+  "colors": {
+    "surfaces": [
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#090A0D",
+        "on_bg": "#F3F4F6",
+        "on_bg_muted": "#9CA3AF",
+        "roles": {
+          "border": "#1E222B",
+          "accent_glow": "#00E5FF",
+          "link": "#38BDF8",
+          "error": "#EF4444",
+          "success": "#10B981",
+          "warning": "#F59E0B"
+        }
+      },
+      {
+        "name": "panel",
+        "kind": "solid",
+        "bg": "#11141A",
+        "on_bg": "#F9FAFB",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "border": "#232834",
+          "highlight": "#1E293B",
+          "badge_bg": "#181D26"
+        }
+      },
+      {
+        "name": "card_subtle",
+        "kind": "solid",
+        "bg": "#151921",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#A1A1AA",
+        "roles": {
+          "border": "#272E3D",
+          "metric_text": "#00E5FF"
+        }
+      },
+      {
+        "name": "inverse",
+        "kind": "solid",
+        "bg": "#F3F4F6",
+        "on_bg": "#090A0D",
+        "on_bg_muted": "#4B5563"
+      },
+      {
+        "name": "hero",
+        "kind": "image",
+        "contrast_against": "#0D1017",
+        "guarantee": "scrim: linear-gradient(180deg, rgba(9,10,13,0.85) 0%, rgba(9,10,13,0.95) 100%) with backdrop-blur-sm",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#CBD5E1",
+        "roles": {
+          "badge_text": "#38BDF8",
+          "link": "#38BDF8",
+          "error": "#F87171",
+          "success": "#34D399"
+        }
+      },
+      {
+        "name": "pill_badge",
+        "kind": "solid",
+        "bg": "#1A2230",
+        "on_bg": "#38BDF8",
+        "on_bg_muted": "#94A3B8"
+      },
+      {
+        "name": "leaderboard_gold",
+        "kind": "solid",
+        "bg": "#221C0E",
+        "on_bg": "#FBBF24",
+        "on_bg_muted": "#D97706"
+      }
+    ],
+    "accent": "#00E5FF",
+    "on_accent": "#04141B",
+    "accent_secondary": "#F59E0B",
+    "on_accent_secondary": "#1E1303"
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Space Grotesk, sans-serif",
+      "body": "Geist, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "font_imports": [
+      "@import \"@fontsource-variable/space-grotesk\";",
+      "@import \"@fontsource-variable/geist\";",
+      "@import \"@fontsource-variable/jetbrains-mono\";"
+    ],
+    "scale_px": {
+      "display": 56,
+      "h1": 44,
+      "h2": 32,
+      "h3": 22,
+      "h4": 18,
+      "body": 16,
+      "caption": 14
+    },
+    "rules": {
+      "headlines": "font-heading font-bold tracking-tight text-white",
+      "subtitles": "font-sans text-lg text-slate-300 leading-relaxed",
+      "labels": "font-mono uppercase tracking-[0.18em] text-xs font-medium text-cyan-400",
+      "numbers_scores": "font-mono font-bold tracking-tight"
+    }
+  },
+  "entry_surfaces": {
+    "/": "split hero layout — left: dynamic AI evaluation thesis, key metrics & live search; right: real-time AI scoring terminal card with live radar/criterion scores",
+    "/subjects": "structured bento grid of core engineering disciplines with resource count, top org, and average AI benchmark score",
+    "/resources": "high-density benchmark catalog with faceted filters (Org, Subject, Type, AI Score tier, Rating status) and quick AI evaluation modal",
+    "/leaderboard": "tactical rank matrix comparing organisations (NPTEL, MIT OCW, Coursera, Stanford Online, Khan Academy) per engineering domain",
+    "/discover": "interactive AI web research engine — pick subject/topic, trigger multi-agent evaluation crawler, and inspect suggested new resources"
+  },
+  "component_structure": {
+    "shell": {
+      "nav": "Sticky glass header with backdrop-blur-xl bg-[#090A0D]/80 border-b border-[#1E222B] z-50 px-6 py-3.5 flex items-center justify-between",
+      "brand": "Icon + 'OmniEval Eng' (with gradient pulse badge 'AI Evaluator Engine')",
+      "nav_links": [
+        {"label": "Overview", "href": "/"},
+        {"label": "Leaderboard", "href": "/leaderboard"},
+        {"label": "Engineering Subjects", "href": "/subjects"},
+        {"label": "Resource Directory", "href": "/resources"},
+        {"label": "AI Web Discovery", "href": "/discover"}
+      ],
+      "actions": [
+        {"label": "+ Add Resource", "type": "modal_trigger", "variant": "secondary"},
+        {"label": "Run AI Discovery", "type": "nav_link", "href": "/discover", "variant": "primary"}
+      ],
+      "footer": "Dense dark footer with subject fast-links, evaluation rubrics breakdown, and portfolio resume context of AI Engineer"
+    },
+    "pages": {
+      "Home": "Overview dashboard: Hero telemetry, Top-rated engineering resources, Live AI evaluation breakdown preview, 5-criterion rubric explanation, Recent AI discovery stream",
+      "Leaderboard": "Domain-wise organisation benchmarks (NPTEL, MIT OCW, Coursera, Stanford, edX, Harvard CS50) ranked by Depth, Clarity, Practicality, Freshness, Accessibility",
+      "Subjects": "Disciplines (Data Structures & Algorithms, Operating Systems, Machine Learning & AI, Signals & Systems, Thermodynamics, Electric Circuits, Quantum Computing, Fluid Mechanics) with resource index",
+      "Resources": "Searchable data table + card grid with criterion score bars, AI verdict summary, Direct resource link, and deep dive evaluation drawer",
+      "ResourceDetail": "Dedicated route `/resources/:id` with deep AI reasoning report: Radar chart, pros & cons, syllabus alignment, student level suitability (Beginner/Intermediate/Advanced), and alternate better resources suggested by AI",
+      "Discover": "AI-assisted Web Resource Discovery agent: input subject keywords or topic, AI simulates agentic web search, rates discovered papers/playlists/courseware and allows 1-click import into catalog"
+    }
+  },
+  "ai_evaluation_framework": {
+    "rubric_criteria": [
+      {
+        "id": "depth",
+        "name": "Mathematical & Conceptual Depth",
+        "weight": "25%",
+        "description": "Rigor of derivations, core theorems, edge cases and architectural principles covered without hand-waving."
+      },
+      {
+        "id": "clarity",
+        "name": "Pedagogical Clarity",
+        "weight": "25%",
+        "description": "Intuitive visual explanations, mental models, structured step-by-step progress, and elimination of cognitive overload."
+      },
+      {
+        "id": "practicality",
+        "name": "Hands-on / Code Practicality",
+        "weight": "20%",
+        "description": "Inclusion of real-world implementation, lab projects, notebook code, simulation models, and industry problem sets."
+      },
+      {
+        "id": "up_to_date",
+        "name": "Curriculum Freshness & Modern Tools",
+        "weight": "15%",
+        "description": "Alignment with 2024-2026 engineering standards, modern frameworks, updated notations, and current hardware/APIs."
+      },
+      {
+        "id": "accessibility",
+        "name": "Open Accessibility & Format",
+        "weight": "15%",
+        "description": "Free vs Paywalled, transcript/subtitles quality, textbook accompaniment, and cross-device usability."
+      }
+    ],
+    "verdict_types": [
+      "GOLD STANDARD (Benchmark Winner)",
+      "HIGHLY RECOMMENDED (Top for Foundations)",
+      "BEST FOR HANDS-ON LABS (Practical Focus)",
+      "THEORETICAL EXCELLENCE (Rigorous & Advanced)",
+      "NEEDS SUPPLEMENT (Great Intro, Lacks Depth)"
+    ]
+  },
+  "grids_and_layouts": {
+    "hero_grid": "grid grid-cols-1 lg:grid-cols-12 gap-8 items-center",
+    "bento_dashboard": "grid grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-6",
+    "leaderboard_table": "rounded-xl border border-[#1E222B] bg-[#11141A] overflow-hidden",
+    "resource_card": "p-6 rounded-xl border border-[#232834] bg-[#11141A] hover:border-cyan-500/40 transition-all duration-200"
+  },
+  "motion": {
+    "strategy": "Micro-interactions and tactical telemetry feedback",
+    "components": [
+      "Staggered entrance for resource cards (`motion.div` with opacity and y-offset)",
+      "Animated progress score bars on evaluation cards (easeOut 0.6s)",
+      "Pulsing radar node indicators on top-tier gold benchmark resources",
+      "Smooth expanding Accordion for AI explanation breakdown per criterion",
+      "Interactive slider / radar chart powered by Recharts with custom tooltips"
+    ]
+  },
+  "accessibility": {
+    "contrast_compliance": "All body copy meets minimum 4.5:1 against #090A0D, #11141A, and #151921. High-contrast labels in #00E5FF and #F59E0B meet WCAG AA.",
+    "keyboard_navigation": "All modal triggers, filters, tab controls, and action buttons are focus-ring accessible with `focus:ring-2 focus:ring-cyan-400 focus:outline-none`.",
+    "screen_reader": "All score gauges provide aria-valuenow and aria-valuemax. Icons have aria-hidden='true' and accessible text labels."
+  },
+  "image_urls": [
+    {
+      "category": "hero_background",
+      "url": "https://images.unsplash.com/photo-1664854953181-b12e6dda8b7c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDZ8MHwxfHNlYXJjaHwzfHxuZXVyYWwlMjBuZXR3b3JrJTIwZGF0YSUyMHZpc3VhbGl6YXRpb258ZW58MHx8fHwxNzk3NjE0NDQ1fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Abstract neural network and mathematical coordinate graph node visualization, ideal for subtle hero overlay with scrim"
+    },
+    {
+      "category": "engineering_context",
+      "url": "https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxNzV8MHwxfHNlYXJjaHwyfHxlbmdpbmVlcmluZyUyMHN0dWRlbnRzJTIwbGVhcm5pbmd8ZW58MHx8fHwxNzk3NjE0NDQ1fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Engineers collaborating over laptop and hardware systems, useful for evaluation methodology banner"
+    },
+    {
+      "category": "circuit_hardware",
+      "url": "https://images.unsplash.com/photo-1745571479662-54a2ad1c747f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxNzV8MHwxfHNlYXJjaHw0fHxlbmdpbmVlcmluZyUyMHN0dWRlbnRzJTIwbGVhcm5pbmd8ZW58MHx8fHwxNzk3NjE0NDQ1fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Circuit board breadboard prototyping detail for engineering hardware and lab evaluations"
+    }
+  ],
+  "organisations_dataset": [
+    {"name": "NPTEL / IITs", "badge": "Gov / Academia", "reputation": "Rigorous Math & Engineering Depth", "logo_color": "#E11D48"},
+    {"name": "MIT OpenCourseWare", "badge": "Ivy Global", "reputation": "Foundational World-Class Lectures", "logo_color": "#A855F7"},
+    {"name": "Stanford Online", "badge": "Silicon Valley", "reputation": "Cutting-Edge AI & Systems", "logo_color": "#EF4444"},
+    {"name": "Coursera (DeepLearning.AI)", "badge": "Industry Standard", "reputation": "Structured Practice & Labs", "logo_color": "#0284C7"},
+    {"name": "Khan Academy", "badge": "Foundations", "reputation": "Unmatched Intuition & Visuals", "logo_color": "#10B981"},
+    {"name": "Harvard CS50 / OpenCourse", "badge": "Pedagogy Leader", "reputation": "High Production & Accessibility", "logo_color": "#DC2626"}
+  ],
+  "testing_attributes": {
+    "rule": "Every interactive and informational element must have data-testid in kebab-case",
+    "examples": [
+      "data-testid=\"nav-link-leaderboard\"",
+      "data-testid=\"search-input-resources\"",
+      "data-testid=\"filter-subject-select\"",
+      "data-testid=\"filter-organisation-select\"",
+      "data-testid=\"btn-add-resource\"",
+      "data-testid=\"btn-run-ai-discovery\"",
+      "data-testid=\"resource-card-item\"",
+      "data-testid=\"criterion-score-bar-depth\"",
+      "data-testid=\"criterion-score-bar-clarity\"",
+      "data-testid=\"leaderboard-rank-row\"",
+      "data-testid=\"ai-reasoning-verdict-badge\"",
+      "data-testid=\"btn-trigger-ai-evaluation\""
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Build a portfolio-grade fullstack AI evaluation platform with preloaded engineering subjects (Data Structures & Algorithms, Machine Learning & Deep Learning, Operating Systems, Signals & Systems, Thermodynamics, Electric Circuits, Quantum Computing, Distributed Systems).",
+    "Pre-seed rich high-quality resources for top organisations (NPTEL Prof. Naveen Garg, MIT OCW Gilbert Strang, Andrew Ng DeepLearning.AI, CS50 David Malan, 3Blue1Brown, Stanford CS229, etc.) with realistic AI multi-criterion scores and rigorous qualitative justifications.",
+    "Implement the 'AI Web Discovery' feature: User selects an engineering topic (e.g. 'Transformer Attention Mechanisms' or 'Navier-Stokes Equations'), backend triggers LLM/heuristic intelligence to discover, parse, structure, score on all 5 criteria, and produce an instant evaluation card that can be saved to catalog with one click.",
+    "Include an interactive 'Add Resource' modal with real-time AI evaluation preview upon typing URL/title.",
+    "Render rich data visualisations: Radar chart of 5 criteria on Resource Detail page/drawer, Leaderboard comparison bar charts (using recharts), and score distribution telemetry.",
+    "Include a 'Resume Project Context' badge/modal explaining the AI Engineer architectural implementation (FastAPI, LLM prompt chaining for multi-criteria evaluation, semantic heuristic scoring, dynamic leaderboard aggregation).",
+    "Ensure dark mode (#090A0D base) with high-contrast tactical styling: sharp 1px borders (#1E222B / #232834), cyan accents (#00E5FF), amber for top rankings (#F59E0B), and crisp JetBrains Mono for metrics."
+  ]
+}
